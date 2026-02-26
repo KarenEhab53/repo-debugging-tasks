@@ -7,11 +7,20 @@ const app = express();
 app.use(express.json());
 
 // DB Connection
-mongoose
-  .connect(process.env.DB_URL)
-  .then(() => console.log("MongoDB Connected"))
-  .catch((err) => console.log(err));
 
+//task debug for .env
+// improve using async and await
+async function dbConnection(){
+  try{
+await mongoose.connect(process.env.DB_URL||"mongodb://127.0.0.1:27017/task")
+console.log("Mongoose connected successfully");
+
+  }catch(err){
+    console.error("MongoDB connection error:", err);
+
+  }
+}
+dbConnection();
 app.use("/api", taskRoutes);
 
 const PORT = process.env.PORT || 3000;
